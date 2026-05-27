@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gimnasio Urbano - Supera tus límites</title>
+    <!-- Importar fuente moderna de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Variables de color */
+        :root {
+            --primary-color: #ff5722; /* Naranja vibrante */
+            --dark-bg: #1a1a1a;
+            --light-bg: #f4f4f4;
+            --text-dark: #333;
+            --text-light: #fff;
+        }
+
+        /* Estilos Base */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-dark);
+            background-color: var(--light-bg);
+            line-height: 1.6;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+            text-transform: uppercase;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 0;
+        }
+        .section-title {
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 40px;
+            color: var(--dark-bg);
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-color);
+            margin: 10px auto 0;
+        }
+
+        /* Cabecera */
+        header {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 0;
+        }
+        .logo { 
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px; 
+            font-weight: 900; 
+            color: var(--primary-color);
+        }
+        .logo span { color: var(--text-light); }
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: var(--primary-color); }
+
+        /* Hero Section (Inicio) */
+        .hero { 
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-light);
+            text-align: center;
+            padding-top: 60px; /* Compensar el header fijo */
+        }
+        .hero h2 {
+            font-size: 50px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        .hero p {
+            font-size: 20px;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: var(--primary-color);
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: bold;
+            font-family: 'Montserrat', sans-serif;
+            border-radius: 30px;
+            transition: transform 0.3s, background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #e64a19;
+            transform: translateY(-3px);
+        }
+
+        /* Grillas Generales */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .grid-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+
+        /* Nosotros */
+        .nosotros { background: #fff; }
+        .nosotros-text p { font-size: 16px; color: #555; text-align: justify; }
+        .trainer-card {
+            text-align: center;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .trainer-img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+        .trainer-card p {
+            font-weight: bold;
+            margin: 10px 0;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Servicios */
+        .servicios { background: var(--light-bg); }
+        .service-card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .service-card:hover { transform: translateY(-10px); }
+        .service-img { width: 100%; height: 200px; object-fit: cover; }
+        .service-content { padding: 25px; text-align: center; }
+        .service-content h4 { color: var(--primary-color); margin-top: 0; }
+
+        /* Planes de Membresía */
+        .planes { background: var(--dark-bg); color: var(--text-light); }
+        .planes .section-title { color: var(--text-light); }
+        .plan-card {
+            background: #2a2a2a;
+            border: 2px solid transparent;
+            border-radius: 15px;
+            padding: 40px 20px;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+        .plan-card:hover { border-color: var(--primary-color); }
+        .plan-price { font-size: 40px; font-weight: 900; margin: 20px 0; font-family: 'Montserrat', sans-serif; color: var(--primary-color); }
+        .plan-price span { font-size: 16px; color: #aaa; font-weight: normal; }
+        .plan-features { list-style: none; padding: 0; margin-bottom: 30px; text-align: left; }
+        .plan-features li { padding: 10px 0; border-bottom: 1px solid #444; }
+        .plan-features li::before { content: "✓ "; color: var(--primary-color); font-weight: bold; }
+
+        /* Contacto */
+        .contacto { background: #fff; }
+        .contacto-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 30px; }
+        .map-img { width: 100%; height: 300px; object-fit: cover; border-radius: 10px; }
+        .social-links p { font-weight: bold; cursor: pointer; color: #555; transition: color 0.3s; }
+        .social-links p:hover { color: var(--primary-color); }
+        .form-group { margin-bottom: 15px; }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #111;
+            color: #888;
+            text-align: center;
+            padding: 30px 0;
+            font-size: 14px;
+        }
+        footer a { color: #888; margin: 0 10px; text-decoration: none; }
+        footer a:hover { color: var(--primary-color); }
+    </style>
+</head>
+<body>
+
+    <!-- Cabecera -->
+    <header>
+        <div class="header-content">
+            <div class="logo">Gimnasio<span>Urbano</span></div>
+            <nav>
+                <a href="#nosotros">NOSOTROS</a>
+                <a href="#servicios">SERVICIOS</a>
+                <a href="#planes">PLANES</a>
+                <a href="#contacto">CONTACTO</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Inicio / Hero -->
+    <section class="hero">
+        <h2>TRANSFORMA TU CUERPO, SUPERA TUS LÍMITES</h2>
+        <p>Instalaciones de primer nivel, entrenadores certificados y el mejor ambiente para alcanzar tu mejor versión.</p>
+        <a href="#planes" class="btn">COMIENZA TU PRUEBA GRATIS</a>
+    </section>
+
+    <!-- Quiénes Somos -->
+    <section id="nosotros" class="container nosotros">
+        <h3 class="section-title">¿QUIÉNES SOMOS?</h3>
+        <div class="grid-2">
+            <div class="nosotros-text">
+                <h4>Nuestra Historia</h4>
+                <p>Nacimos en 2018 con una única pasión: crear un espacio donde el rendimiento y la salud se encuentren. Lo que comenzó como un pequeño estudio de entrenamiento funcional, hoy es una comunidad de más de 2,000 atletas cotidianos mejorando su calidad de vida.</p>
+                <h4>Misión y Visión</h4>
+                <p>Nuestra misión es democratizar el fitness de alta calidad. Visualizamos un mundo donde el entrenamiento guiado por la ciencia y la nutrición inteligente sean accesibles para todos, sin importar su nivel de experiencia inicial.</p>
+            </div>
+            <div>
+                <h4>Nuestro Equipo Élite</h4>
+                <div class="grid-6">
+                    <div class="trainer-card">
+                        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=200&auto=format&fit=crop" class="trainer-img" alt="Entrenador">
+                        <p>Carlos</p>
+                    </div>
+                    <div class="trainer-card">
+                        <img src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?q=80&w=200&auto=format&fit=crop" class="trainer-img" alt="Entrenadora">
+                        <p>Ana</p>
+                    </div>
+                    <div class="trainer-card">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=200&auto=format&fit=crop" class="trainer-img" alt="Entrenador">
+                        <p>Miguel</p>
+                    </div>
+                    <div class="trainer-card">
+                        <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?q=80&w=200&auto=format&fit=crop" class="trainer-img" alt="Entrenadora">
+                        <p>Lucía</p>
+                    </div>
+                    <div class="trainer-card">
+                        <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=200&auto=format&fit=crop" class="trainer-img" alt="Entrenador">
+                        <p>David</p>
+                    </div>
+                    <div class="trainer-card">
+                        <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?q=80&w=200&auto=format&fit=crop" class="trainer-img" alt="Entrenadora">
+                        <p>Sofía</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="servicios">
+        <div class="container">
+            <h3 class="section-title">NUESTROS SERVICIOS</h3>
+            <div class="grid-3">
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=500&auto=format&fit=crop" class="service-img" alt="Personalizado">
+                    <div class="service-content">
+                        <h4>Entrenamiento Personalizado</h4>
+                        <p>Rutinas adaptadas a tu biotipo, objetivos y nivel de condición física con seguimiento 1 a 1.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=500&auto=format&fit=crop" class="service-img" alt="Grupal">
+                    <div class="service-content">
+                        <h4>Clases Grupales</h4>
+                        <p>Spinning, HIIT, CrossFit y Yoga. Entrena con la energía de la comunidad y supera tus límites.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=500&auto=format&fit=crop" class="service-img" alt="Nutrición">
+                    <div class="service-content">
+                        <h4>Nutrición Deportiva</h4>
+                        <p>Planes de alimentación estructurados por nutricionistas deportivos para maximizar tus resultados.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Planes de Membresía -->
+    <section id="planes" class="planes">
+        <div class="container">
+            <h3 class="section-title">PLANES DE MEMBRESÍA</h3>
+            <div class="grid-3">
+                <div class="plan-card">
+                    <h4>BÁSICO (MENSUAL)</h4>
+                    <div class="plan-price">$29<span>/mes</span></div>
+                    <ul class="plan-features">
+                        <li>Acceso a sala de musculación</li>
+                        <li>Horario restringido (8am - 4pm)</li>
+                        <li>Vestuarios y duchas</li>
+                    </ul>
+                    <a href="#" class="btn">Elegir Plan</a>
+                </div>
+                <div class="plan-card" style="border-color: var(--primary-color);">
+                    <h4>PRO (TRIMESTRAL)</h4>
+                    <div class="plan-price">$79<span>/trimestre</span></div>
+                    <ul class="plan-features">
+                        <li>Acceso libre 24/7</li>
+                        <li>Todas las clases grupales</li>
+                        <li>Evaluación mensual</li>
+                        <li>Rutina personalizada en App</li>
+                    </ul>
+                    <a href="#" class="btn">El Más Popular</a>
+                </div>
+                <div class="plan-card">
+                    <h4>VIP (ANUAL)</h4>
+                    <div class="plan-price">$250<span>/año</span></div>
+                    <ul class="plan-features">
+                        <li>Todos los beneficios PRO</li>
+                        <li>Asesoría nutricional mensual</li>
+                        <li>Invitado gratis los fines de semana</li>
+                        <li>Kit de bienvenida (Polo + Tomatodo)</li>
+                    </ul>
+                    <a href="#" class="btn">Elegir Plan</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="contacto container">
+        <h3 class="section-title">CONTÁCTANOS</h3>
+        <div class="contacto-grid">
+            <div>
+                <!-- Imagen estática de mapa en lugar del placeholder -->
+                <img src="https://cdn.codigo-postal.co/data/pe/images/centro_poblado/lima-lima-san-miguel-san-miguel.webp" class="map-img" alt="Ubicación Mapa">
+                <p style="margin-top: 15px; font-weight: bold;">📍 Av. Precursores 123, Distrito San Miguel.</p>
+            </div>
+            <div class="social-links">
+                <h4>Síguenos en Redes</h4>
+                <p>Facebook /GymUrbano</p>
+                <p>Instagram @GymUrbanoOficial</p>
+                <p>TikTok @GymUrbano</p>
+                <p>WhatsApp: +1 931 69 7778</p>
+            </div>
+            <div>
+                <h4>Escríbenos</h4>
+                <form>
+                    <div class="form-group"><input type="text" placeholder="Tu Nombre Completo"></div>
+                    <div class="form-group"><input type="email" placeholder="Tu Correo Electrónico"></div>
+                    <div class="form-group"><textarea rows="4" placeholder="¿En qué te podemos ayudar?"></textarea></div>
+                    <button type="button" class="btn" style="width: 100%;">Enviar Mensaje</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            <a href="#nosotros">Nosotros</a> | 
+            <a href="#servicios">Servicios</a> | 
+            <a href="#planes">Planes</a> | 
+            <a href="#contacto">Contacto</a>
+        </p>
+        <p>© 2026 Gimnasio Urbano. Todos los derechos reservados.</p>
+        <p>Diseño web de Alta Fidelidad.</p>
+    </footer>
+
+</body>
+</html>
